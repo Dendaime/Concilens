@@ -37,6 +37,7 @@ import { GEMINI_CHAT_PROMPT, parseManualGeminiJson } from './lib/manualJsonParse
 import { exportImagesToPdfForGemini } from './lib/pdfExporter';
 import { reconcileMovementsAndReceipts } from './lib/reconcile';
 import { exportAuditToExcel, exportViewToExcel } from './lib/exportExcel';
+import { exportInteractiveHtmlReport } from './lib/exportHtml';
 import { formatARS, normalizeDateString, parseCurrencyAmount } from './lib/dateUtils';
 import { buildDemoData } from './lib/demoData';
 import {
@@ -1387,6 +1388,28 @@ export default function App() {
                     </span>
                     <span className="text-[10px] text-slate-500">
                       Solo registros visibles ({visibleItems.length}) y columnas de la tabla
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      exportInteractiveHtmlReport({
+                        items,
+                        allImages: extractedImages,
+                        minutaMonthsMap,
+                        flippedMinutas,
+                        systemFileName,
+                        selectedCajero,
+                      });
+                      setExportMenuOpen(false);
+                    }}
+                    className="flex w-full flex-col items-start border-t border-slate-100 px-3 py-2 text-left transition hover:bg-emerald-50/70"
+                  >
+                    <span className="text-xs font-semibold text-emerald-700">
+                      HTML interactivo
+                    </span>
+                    <span className="text-[10px] text-slate-500">
+                      Reporte offline con fotos, filtros, orden y visor con zoom
                     </span>
                   </button>
                 </div>
