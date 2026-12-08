@@ -13,7 +13,6 @@ import {
   Search,
   ChevronDown,
   ChevronUp,
-  Play,
   Copy,
   Check,
   MessageSquare,
@@ -39,7 +38,6 @@ import { reconcileMovementsAndReceipts } from './lib/reconcile';
 import { exportAuditToExcel, exportViewToExcel } from './lib/exportExcel';
 import { exportInteractiveHtmlReport } from './lib/exportHtml';
 import { formatARS, normalizeDateString, parseCurrencyAmount } from './lib/dateUtils';
-import { buildDemoData } from './lib/demoData';
 import {
   clearSessionInDb,
   downloadSessionBackup,
@@ -594,26 +592,6 @@ export default function App() {
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Error al procesar el JSON pegado.');
     }
-  };
-
-  const handleLoadDemo = () => {
-    setErrorMsg(null);
-    const demo = buildDemoData();
-    setSystemFileName('Anexo_de_Gastos_Demo.xlsx');
-    setAllMovements(demo.movements);
-    setCajeros(['CCHOQUET']);
-    setSelectedCajero('CCHOQUET');
-    setDocxFileNames(['21-10-2026.docx']);
-    setExtractedImages(demo.images);
-    setExtractedReceipts(demo.receipts);
-
-    const reconciled = reconcileMovementsAndReceipts(demo.movements, demo.receipts, {
-      dateToleranceDays,
-      amountTolerance: 0.05,
-    });
-    setItems(reconciled);
-    setActiveTab('todos');
-    setSetupExpanded(false);
   };
 
   const handleReconcileOnly = (newCajero = selectedCajero, newTolerance = dateToleranceDays) => {
@@ -1288,14 +1266,6 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              onClick={handleLoadDemo}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
-            >
-              <Play className="h-3.5 w-3.5 text-indigo-600" />
-              Demo
-            </button>
             <button
               type="button"
               onClick={() => backupInputRef.current?.click()}
